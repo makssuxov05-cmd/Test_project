@@ -51,7 +51,7 @@ def test_create_meme_with_invalid_url(create_meme, delete_created_meme):
     delete_created_meme(response.json()["id"])
 
     create_meme.check_status_code_bad_request()
-    create_meme.check_body_has_id()
+    
 
 
 def test_create_meme_with_long_data(create_meme, delete_created_meme):

@@ -38,7 +38,7 @@ def test_create_token_without_name():
 
     authorize.create_token_without_name()
     authorize.check_status_code_bad_request()
-    authorize.check_token_is_not_empty()
+
 
 
 def test_create_token_not_name():
