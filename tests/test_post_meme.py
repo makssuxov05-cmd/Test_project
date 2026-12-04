@@ -1,5 +1,5 @@
-import allure
 import pytest
+
 from data import (
     long_meme_body,
     meme_body,
@@ -45,12 +45,12 @@ def test_create_meme_without_required_field(create_meme, body):
     create_meme.check_status_code_bad_request()
 
 
-@allure.title("Bug :Create meme with invalid image URL")
+@pytest.mark.xfail(reason="Bug: Create meme with invalid image URL")
 def test_create_meme_with_invalid_url(create_meme, delete_created_meme):
     response = create_meme.create_meme(meme_body_with_invalid_url)
     delete_created_meme(response.json()["id"])
 
-    create_meme.check_status_code()
+    create_meme.check_status_code_bad_request()
     create_meme.check_body_has_id()
 
 

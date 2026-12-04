@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
-from data import meme_body
+
+from data import meme_body, user_name
 from endpoints.authorize import Authorize
 from endpoints.create_meme import CreateMeme
 from endpoints.delete_meme import DeleteMeme
@@ -23,7 +24,7 @@ def token():
         authorize.check_token(token)
 
     if not token or authorize.response.status_code != 200:
-        response = authorize.create_token("Ivan")
+        response = authorize.create_token(user_name)
         assert response.status_code == 200
 
         token = response.json()["token"]

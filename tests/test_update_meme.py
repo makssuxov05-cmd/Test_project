@@ -1,4 +1,5 @@
 import pytest
+
 from data import (
     updated_meme_body,
     updated_meme_info,

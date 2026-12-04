@@ -1,4 +1,5 @@
-import allure
+import pytest
+
 from data import user_name
 from endpoints.authorize import Authorize
 
@@ -29,15 +30,14 @@ def test_check_invalid_token():
     authorize.check_status_code_not_found()
 
 
-@allure.description(
-    "Bug : API returns 200 and generates a token when creating it without a username."
+@pytest.mark.xfail(
+    reason="Bug : API returns 200 and generates a token when creating it without a username."
 )
 def test_create_token_without_name():
     authorize = Authorize()
 
     authorize.create_token_without_name()
-    authorize.check_status_code()
-
+    authorize.check_status_code_bad_request()
     authorize.check_token_is_not_empty()
 
 
